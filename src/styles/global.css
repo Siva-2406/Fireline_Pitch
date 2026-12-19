@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: #080B10;
+  --color-bg-secondary: #10151D;
+  --color-bg-card: #151B23;
+  --color-accent-primary: #FF5A1F;
+  --color-accent-secondary: #FFB347;
+  --color-danger: #FF3030;
+  --color-text-main: #F4F6F8;
+  --color-text-muted: #84909E;
+  --color-grid: #25303D;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #080B10;
+    color: #F4F6F8;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Subtle tactical grid backdrop */
+.bg-tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 48, 61, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 48, 61, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 48, 61, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 48, 61, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle ambient orange radial glow */
+.ambient-orange-glow {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 90, 31, 0.12) 0%,
+    rgba(255, 179, 71, 0.04) 35%,
+    rgba(8, 11, 16, 0) 70%
+  );
+}
+
+/* HUD corner bracket accents */
+.hud-panel {
+  background-color: rgba(21, 27, 35, 0.82);
+  border: 1px solid #25303D;
+  backdrop-filter: blur(8px);
+}
+
+.hud-panel-subtle {
+  background-color: rgba(16, 21, 29, 0.72);
+  border: 1px solid rgba(37, 48, 61, 0.75);
+}
+
+/* Custom thin scrollbar for any inner overflow fallback on small screens */
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: #080B10;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #25303D;
+}
